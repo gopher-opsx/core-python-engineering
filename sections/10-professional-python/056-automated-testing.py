@@ -27,6 +27,10 @@ if __name__ == "__main__":
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv("PRICE", "3")
         print(price(2))
+
+    root = Path(__file__).resolve().parents[2]
+    test_temp = root / ".pytest-tmp-lesson-056"
+
     sys.exit(
         pytest.main(
             [
@@ -35,6 +39,9 @@ if __name__ == "__main__":
                 "-o",
                 "addopts=",
                 "--import-mode=importlib",
+                f"--basetemp={test_temp}",
+                "-p",
+                "no:cacheprovider",
                 "--no-header",
                 "--no-summary",
             ]
