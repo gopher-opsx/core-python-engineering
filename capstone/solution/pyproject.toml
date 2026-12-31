@@ -1,0 +1,12 @@
+[project]
+name="academy-report"
+version="1.0.0"
+requires-python=">=3.14.7,<3.15"
+dependencies=["httpx>=0.28,<1","pydantic>=2,<3"]
+[project.scripts]
+academy-report="reporting_engine.cli:main"
+[build-system]
+requires=["uv_build>=0.14,<0.15"]
+build-backend="uv_build"
+[tool.uv.build-backend]
+module-name="reporting_engine"
